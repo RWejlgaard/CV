@@ -8,20 +8,29 @@ on:
     branches:
       - master
 
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
-
-      - name: Build CV
-        uses: docker://texlive/texlive:latest
+        uses: actions/checkout@v4
         with:
-          args: xelatex /github/workspace/cv.tex
+          fetch-depth: 0
+
+      - name: Set up Typst
+        uses: typst-community/setup-typst@v4
+
+      - name: Build CVs
+        run: ./build.sh
 
       - name: Update markdown version
+        if: github.event_name == 'push'
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
@@ -29,6 +38,7 @@ jobs:
           python update_markdown.py
 
       - name: Commit changes
+        if: github.event_name == 'push'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -37,3 +47,15 @@ jobs:
           git add -A
           git commit -m "build CV [skip ci]" || echo "No changes to commit"
           git push origin master
+
+      - name: Set up Node
+        if: github.event_name == 'push'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Release
+        if: github.event_name == 'push'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npx --yes semantic-release@24

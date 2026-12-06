@@ -1,12 +1,12 @@
 import openai
 
 markdown = ""
-with open("cv.tex", "r") as f:
+with open("cv.typ", "r") as f:
     markdown += f.read()
 
 # create prompt
 prompt = f"""
-Take the contents of this xelatex document and write a markdown file with the same information:
+Take the contents of this Typst document and write a markdown file with the same information:
 
 ```
 {markdown}

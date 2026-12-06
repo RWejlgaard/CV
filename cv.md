@@ -1,114 +1,97 @@
-# Rasmus Wejlgaard
+#import "@preview/lavandula:0.1.1": *
 
-- [pez.sh](https://pez.sh)
-- [pez@pez.sh](mailto:pez@pez.sh)
-- +447570186729
+# **Rasmus Wejlgaard (CV)**
 
-## Education
+## **Education**
 
-### TEC
-**Bachelor in Computer Science**  
-2013 - 2018  
-Copenhagen, DK
+- **TEC** _(2013 --- 2018)_
 
-### Public School
-2003 - 2013  
-Værløse, DK
+  Bachelor in Computer Science
 
-## Links
+  Copenhagen, DK
 
-- Github: [rwejlgaard](https://github.com/rwejlgaard)
-- Personal Website: [https://pez.sh](https://pez.sh)
-- Side-project Website: [https://pez.solutions](https://pez.solutions)
+## **Links**
 
-## Skills
+- GitHub: [github.com/rwejlgaard](https://github.com/rwejlgaard)
+- Personal Website: [pez.sh](https://pez.sh)
+- Side projects: [pez.solutions](https://pez.solutions)
 
-### Personal
+## **Programming**
 
-**Working:**
+- Go
+- Rust
+- Python
+- TypeScript
+- Java
+- Bash
 
-- I'm hard working, as long as there's work I'm happy
-- I strive for perfection in my work
-- I enjoy helping my colleagues
+## **Core stack**
 
-**Non-Working:**
+- Kubernetes, Helm
+- Argo CD, FluxCD
+- Istio
+- Terraform
+- AWS, Google Cloud, Azure
+- GitHub, CI/CD
+
+## **Projects**
+
+- **Updawg** _Rust_
+
+  A Linux patch-management service I'm building on my own: an agent that enrols hosts and reports installed packages and available updates, a server, and a web portal.
+
+  - Open-source agent (Apache 2.0):  
+    [Pez-Solutions/updawg-agent](https://github.com/Pez-Solutions/updawg-agent)
+  - Protocol crate on crates.io: `updawg-protocol`
+
+## **Non-Working Skills**
 
 - Great at dad jokes
 - I once killed a fly with a rubber band
 
-### Technologies
+## **Profile**
 
-**Stack:**
+Senior platform engineer. I build the paved roads and tooling that product teams use to get from code to production: Kubernetes operators in Go, Istio extensions in Rust, and the GitOps and CI/CD around them. AWS, Google Cloud and Azure.
 
-- Linux
-- Docker
-- CI/CD
-- Jenkins
-- Istio
-- Google Cloud
-- AWS
-- Saltstack
-- Ansible
-- Splunk
-- Terraform
-- Kubernetes
-- Cloudflare
+## **Experience**
 
-### Programming
+- **Senior Cloud Platform Engineer @ Capital on Tap**  
+  London, UK | _Mar 2026 --- Present_
 
-**Excellent:**
-- Python
-- GO
+  - Wrote an Istio WASM plugin in Rust for service authentication. External providers now connect with OIDC instead of legacy x-api-key headers, and each service can allowlist the SPIFFE IDs allowed to call it.
+  - Led the move from Azure DevOps to GitHub: about 1,000 repositories across 50 teams.
+  - Migrated Azure Cache for Redis to Azure Managed Redis.
+  - Built an OpenBao proof of concept to replace secrets and config in Octopus Deploy. Services get their secrets through the External Secrets Operator.
 
-**Really Good:**
-- C#
-- C++
-- Java
+- **Senior Platform Engineer @ Expedia Group**  
+  London, UK | _Oct 2022 --- Mar 2026_
 
-**Pretty Good:**
-- C
-- Rust
-- Swift
-- Obj. C
-- JavaScript
+  Global travel platform. Shared Kubernetes platform of about 500 clusters on AWS running about 3,000 services, with the platform team split across three locations. Contract, converted to permanent.
 
-**Played around with:**
-- TypeScript
-- Android
+  - Built Overwhelm with the platform team: a Go operator that lets a team describe its service in one manifest (deployment via Helm and Argo CD, ConfigMaps, secrets) instead of config spread across many files. It became the paved road for 250+ product teams.
+  - Designed its rollback. Argo CD only reverted the container image, so a bad ConfigMap or secret could still leave a service broken. The operator snapshots every resource it owns and reverts all of them if the service fails to reconcile within a set time. I matched the FluxCD behaviour teams already knew, which made the move to Argo CD easier for them to trust.
 
-## Experience
+- **Senior Platform Engineer @ GoHenry**  
+  London, UK | _Mar 2021 --- Oct 2022_
 
-### Expedia Group
-**Senior Platform Engineer | Contract**  
-October 2022 - Present | London, UK
+  Kids' banking app. Kubernetes on Google Cloud, 800 microservices. I shared ownership of the cloud infrastructure with the platform team's lead engineer.
 
-**Description:**
-My first contract role, I help manage Expedia's massive cloud infrastructure footprint with a 3-digit number of Kubernetes clusters. It's no easy task to maintain operation and maintainability. I'm part of the team responsible for the operation of the clusters, a team comprised of 3 locations across the world.
+  - Led the migration from NGINX ingress to the Istio service mesh with zero downtime, and merged 8 clusters (a US and a UK cluster per project) into 4 along the way.
 
-### GoHenry
-**Senior Platform Engineer**  
-March 2021 - October 2022 | London, UK
+- **Site Reliability Engineer @ 10x Banking**  
+  London, UK | _Sep 2019 --- Mar 2021_
 
-**Description:**
-I joined GoHenry to continue my career in fintech. As a senior engineer, I took on more responsibility and shared complete responsibility for the cloud infrastructure with the lead engineer in the platform team. My main responsibility was around Kubernetes, ensuring the most reliable operation for hosting 800 microservices across 4 clusters. I led the migration to the Istio service mesh from NGINX-ingress with zero downtime. We originally had 8 clusters, 2 for each project with a cluster in the US and a cluster in the UK, which were merged together during the migration to Istio with zero downtime.
+  Bank-as-a-service platform for tier 1 banks. Ran client Kubernetes environments with Helm, Terraform, Concourse CI and Prometheus/Grafana.
 
-### 10x
-**Site Reliability Engineer**  
-September 2019 - March 2021 | London, UK
+- **Software Delivery Engineer @ Widex**  
+  Lynge, DK | _Oct 2018 --- Apr 2019_
 
-**Description:**
-After moving to the UK, I joined 10x, a Bank-as-a-Service company with numerous tier 1 banks as clients. As an SRE, I worked on maintaining operational excellence for our clients using the latest technologies in Kubernetes and cloud-native architecture. Key technologies included Prometheus/Grafana, Splunk, Helm, Terraform, and Concourse CI. The job required flexibility, often switching between proactive and reactive workloads. Reactive tasks involved fixing severity 1/2 incidents efficiently and quickly, and the job required on-call shifts using Alertmanager and PagerDuty.
+  Hearing aid manufacturer. In the Software & Infrastructure Services team, whose users were the company's app developers.
 
-### Widex
-**Software Delivery Engineer**  
-October 2018 - April 2019 | Lynge, Denmark
+  - Maintained the iOS, Android and Windows desktop build pipelines, and automated provisioning of the build server farm.
+  - Wrote a Go exporter that put Jenkins build data into Prometheus.
 
-**Description:**
-After completing my education, I joined Widex in the SWISS team (Software & Infrastructure Services), aiming to smooth developers' jobs. This meant maintaining pipelines for iOS, Android, and Windows-Desktop, and automating tasks for Git or Jira. Within four months, I was responsible for automating the provisioning of our build server farm and worked on automating deployments of new build machines using Golang to create an exporter of Jenkins data into Prometheus.
+- **Cloud Platform Engineer @ KMD**  
+  Ballerup, DK | _Dec 2015 --- Sep 2018_
 
-### KMD
-**Cloud Platform Engineer**  
-December 2015 - September 2018 | Ballerup, Denmark
-
-**Description:**
-This was my first job; initially hired as a trainee Java developer, I moved to the platform team after a year. In the platform team, I was one of two engineers maintaining the "PaaS Engine," which functioned as an internal cloud provider, offering EC2/Compute instances to internal projects. The project heavily used Python and Saltstack to automate and provision servers from our bare-metal data center. I learned most of what I know from this project and was taken off the project when it was acquired by IBM Cloud.
+  One of two engineers on the "PaaS Engine", an internal cloud provider that gave internal projects compute instances from our bare-metal datacentre, built in Python and SaltStack. The project was bought by IBM Cloud.

@@ -1,5 +1,7 @@
 #!/bin/bash
+set -euo pipefail
 
-# Compile the CV
-docker run --rm -v $(pwd):/workdir texlive/texlive:latest xelatex /workdir/cv.tex
-
+# Compile the CVs with Typst, using only the bundled fonts so local and CI builds match
+for name in cv cv-detailed; do
+  typst compile --ignore-system-fonts --font-path fonts "$name.typ" "$name.pdf"
+done

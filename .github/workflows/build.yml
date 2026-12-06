@@ -14,14 +14,16 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
-      - name: Build CV
-        uses: docker://texlive/texlive:latest
-        with:
-          args: xelatex /github/workspace/cv.tex
+      - name: Set up Typst
+        uses: typst-community/setup-typst@v4
+
+      - name: Build CVs
+        run: ./build.sh
 
       - name: Update markdown version
+        if: github.event_name == 'push'
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
@@ -29,6 +31,7 @@ jobs:
           python update_markdown.py
 
       - name: Commit changes
+        if: github.event_name == 'push'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
